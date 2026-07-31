@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>For You ♡</title>
+<meta name="theme-color" content="#FFF6EC" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   FOR HER — a little love-letter cafe
+   Soft pink + honey yellow · slow floating hearts · Aurora UI
+   ============================================================ */
+
+:root{
+  --pink:#F26F9E;         /* primary */
+  --pink-deep:#D64C86;    /* hover / text on cream */
+  --pink-soft:#FBD9E7;
+  --honey:#F6B24B;        /* secondary */
+  --honey-soft:#FCE7B8;
+  --cream:#FFF6EC;        /* cafe background */
+  --cream-2:#FDEFE0;
+  --ink:#4A2E3A;          /* warm plum ink — readable on cream */
+  --ink-soft:#7A5B67;
+  --card:#FFFFFFEE;
+  --border:#F3D9C9;
+  --ring:#F26F9E;
+  --surface2:#FFFCF7;      /* small tiles (countdown units, envelopes) */
+  --nav-bg:rgba(255,246,236,.78);
+  --lavaA:#F79EC0;         /* lava blob colors */
+  --lavaB:#F7C46A;
+  --lava-opacity:.42;
+  --shadow:0 18px 40px -22px rgba(120,60,90,.45);
+  --shadow-lg:0 30px 70px -30px rgba(120,60,90,.55);
+  --radius:22px;
+  --maxw:1080px;
+  color-scheme:light;
+}
+
+/* ---------- DARK MODE (warm plum cafe at night) ---------- */
+:root[data-theme="dark"]{
+  --pink:#FF7FB0;
+  --pink-deep:#FF9CC4;
+  --pink-soft:#5A2E45;
+  --honey:#F5B65A;
+  --honey-soft:#5A4326;
+  --cream:#1B0F16;
+  --cream-2:#241420;
+  --ink:#FCEAF1;
+  --ink-soft:#D8AEC1;
+  --card:#331E2Bee;
+  --border:#5A3247;
+  --surface2:#3A2231;
+  --nav-bg:rgba(20,11,17,.82);
+  --lavaA:#E85C9E;
+  --lavaB:#E89B3A;
+  --lava-opacity:.5;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.6);
+  --shadow-lg:0 30px 70px -30px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(1200px 700px at 12% -8%, #3A1E2E 0%, transparent 55%),
+    radial-gradient(1100px 700px at 100% 0%, #33203A 0%, transparent 50%),
+    radial-gradient(900px 800px at 50% 120%, #3A2A18 0%, transparent 55%),
+    var(--cream);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100dvh;
+  font-family:'Cormorant Infant',Georgia,serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 12% -8%, #FEE1C9 0%, transparent 55%),
+    radial-gradient(1100px 700px at 100% 0%, #FBD3E4 0%, transparent 50%),
+    radial-gradient(900px 800px at 50% 120%, #FCE7B8 0%, transparent 55%),
+    var(--cream);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:auto;
+}
+
+/* Aurora mesh drift behind everything */
+.aurora{
+  position:fixed; inset:-20% -20% -20% -20%; z-index:-3; pointer-events:none;
+  background:
+    radial-gradient(closest-side, rgba(242,111,158,.35), transparent 70%) 10% 20%/45vmax 45vmax no-repeat,
+    radial-gradient(closest-side, rgba(246,178,75,.30), transparent 70%) 85% 15%/40vmax 40vmax no-repeat,
+    radial-gradient(closest-side, rgba(214,76,134,.22), transparent 70%) 60% 90%/50vmax 50vmax no-repeat;
+  filter:blur(10px) saturate(1.05);
+  animation:auroraDrift 26s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(2%,-2%,0) scale(1.05)}
+  100%{transform:translate3d(-2%,2%,0) scale(1.02)}
+}
+
+/* Lava-lamp gooey blobs (slow, dreamy) */
+#lava{position:fixed; inset:0; z-index:-4; pointer-events:none; overflow:hidden;
+  filter:url(#goo); opacity:var(--lava-opacity)}
+.blob{position:absolute; bottom:-32vh; border-radius:50%; will-change:transform,opacity;
+  animation:lavaRise linear infinite}
+@keyframes lavaRise{
+  0%{transform:translateY(0) translateX(0) scale(1); opacity:0}
+  10%{opacity:1}
+  25%{transform:translateY(-38vh) translateX(4vw) scale(1.2)}
+  50%{transform:translateY(-74vh) translateX(-4vw) scale(.82)}
+  75%{transform:translateY(-110vh) translateX(3vw) scale(1.12)}
+  90%{opacity:1}
+  100%{transform:translateY(-150vh) translateX(0) scale(1); opacity:0}
+}
+
+/* Floating hearts field */
+#hearts{position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden}
+.h{position:absolute; bottom:-8vh; will-change:transform,opacity; opacity:0;
+   animation:rise linear forwards}
+@keyframes rise{
+  0%{opacity:0; transform:translateY(0) translateX(0) rotate(0deg) scale(var(--s))}
+  8%{opacity:var(--o)}
+  50%{transform:translateY(-55vh) translateX(var(--drift)) rotate(18deg) scale(var(--s))}
+  92%{opacity:var(--o)}
+  100%{opacity:0; transform:translateY(-112vh) translateX(0) rotate(-10deg) scale(var(--s))}
+}
+
+/* Custom heart cursor (desktop pointers only) */
+@media (hover:hover) and (pointer:fine){
+  body.cursor-on, body.cursor-on a, body.cursor-on button{cursor:none}
+  #cursor{position:fixed; left:0; top:0; z-index:9999; pointer-events:none;
+    transform:translate(-50%,-50%); transition:transform .08s ease-out; will-change:transform}
+}
+#cursor{display:none}
+
+/* Burst hearts on tap/click */
+.burst{position:fixed; z-index:9998; pointer-events:none; transform:translate(-50%,-50%);
+  animation:pop .8s ease-out forwards}
+@keyframes pop{
+  0%{opacity:1; transform:translate(-50%,-50%) scale(.4)}
+  100%{opacity:0; transform:translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1)}
+}
+
+/* Sparkle cursor trail (stars + tiny hearts) */
+.trail{position:fixed; z-index:9997; pointer-events:none; transform:translate(-50%,-50%);
+  animation:trailFade .9s ease-out forwards; will-change:transform,opacity}
+@keyframes trailFade{
+  0%{opacity:.95; transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
+  100%{opacity:0; transform:translate(-50%,-50%) scale(1.1) rotate(35deg) translateY(14px)}
+}
+
+/* Bouncy pop-in for cards/sections when a tab opens */
+@keyframes popIn{
+  0%{opacity:0; transform:translateY(26px) scale(.86)}
+  55%{opacity:1; transform:translateY(-8px) scale(1.04)}
+  75%{transform:translateY(3px) scale(.99)}
+  100%{opacity:1; transform:translateY(0) scale(1)}
+}
+.pop{animation:popIn .6s cubic-bezier(.22,1.15,.34,1) both}
+
+/* Cute wiggle for the little mascots on hover */
+@keyframes wiggle{0%,100%{transform:rotate(0)} 25%{transform:rotate(-7deg) scale(1.05)} 75%{transform:rotate(7deg) scale(1.05)}}
+.card img.spot{transition:transform .2s ease}
+.card:hover img.spot{animation:wiggle .6s ease-in-out}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(18px,4vw,34px)}
+
+/* Sticky navbar */
+header{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
+  background:var(--nav-bg); border-bottom:1px solid var(--border)}
+.nav{display:flex; align-items:center; gap:14px; padding:12px 0}
+.brand{font-family:'Great Vibes',cursive; font-size:clamp(26px,4vw,38px); color:var(--pink-deep);
+  line-height:1; white-space:nowrap; padding-right:6px}
+.tabs{display:flex; gap:8px; margin-left:auto; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:'Quicksand',sans-serif; font-weight:600; font-size:15px; color:var(--ink-soft);
+  background:transparent; border:1px solid transparent; border-radius:999px;
+  padding:10px 16px; min-height:44px; cursor:pointer; white-space:nowrap;
+  transition:all .2s ease; display:inline-flex; align-items:center; gap:7px}
+.tab:hover{color:var(--pink-deep); background:#fff8}
+.tab[aria-selected="true"]{color:#fff; background:linear-gradient(135deg,var(--pink),var(--honey));
+  box-shadow:var(--shadow)}
+.tab svg{width:17px; height:17px}
+:focus-visible{outline:3px solid var(--ring); outline-offset:2px; border-radius:14px}
+
+/* Panels */
+main{padding:clamp(26px,6vw,64px) 0 120px}
+.panel{display:none; animation:fade .5s ease both}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+.eyebrow{font-family:'Quicksand',sans-serif; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; font-size:12px; color:var(--pink-deep); opacity:.85}
+h1,h2,h3{margin:0}
+.script{font-family:'Great Vibes',cursive; color:var(--pink-deep); font-weight:400; line-height:1.02}
+.serif{font-family:'Cormorant Infant',serif}
+
+/* ---------- Home / Hero ---------- */
+.hero{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(20px,4vw,48px); align-items:center}
+.hero h1{font-family:'Great Vibes',cursive; color:var(--pink-deep);
+  font-size:clamp(46px,9vw,96px); font-weight:400; margin:6px 0 2px}
+.hero .sub{font-size:clamp(19px,2.5vw,26px); color:var(--ink); max-width:34ch; line-height:1.5}
+.hero .sub b{color:var(--pink-deep); font-weight:600}
+.hero-art{position:relative; display:grid; place-items:center}
+.hero-art img{width:min(340px,72vw); filter:drop-shadow(0 24px 30px rgba(214,76,134,.30));
+  animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)}}
+.glowdisc{position:absolute; width:70%; aspect-ratio:1; border-radius:50%; z-index:-1;
+  background:radial-gradient(closest-side, rgba(246,178,75,.5), transparent 70%); filter:blur(6px);
+  animation:pulseGlow 5s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{transform:scale(.95); opacity:.75} 50%{transform:scale(1.08); opacity:1}}
+
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+.btn{font-family:'Quicksand',sans-serif; font-weight:700; font-size:16px; cursor:pointer;
+  border:none; border-radius:999px; padding:14px 24px; min-height:48px; color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep)); box-shadow:var(--shadow);
+  position:relative; overflow:hidden; transition:transform .15s ease, box-shadow .2s ease;
+  display:inline-flex; align-items:center; gap:9px}
+.btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:#fff; color:var(--pink-deep); border:1.5px solid var(--pink-soft)}
+.btn.honey{background:linear-gradient(135deg,var(--honey),#EF9B2E); color:#5a3a12}
+/* shimmer sweep */
+.btn::after{content:""; position:absolute; inset:0; background:linear-gradient(115deg,transparent 30%,#ffffff66 50%,transparent 70%);
+  transform:translateX(-120%); transition:transform .6s ease}
+.btn:hover::after{transform:translateX(120%)}
+.btn svg{width:18px; height:18px}
+
+/* Countdown */
+.count-card{margin-top:34px; background:var(--card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:22px 24px; box-shadow:var(--shadow); max-width:520px}
+.count-card .label{font-family:'Quicksand',sans-serif; font-weight:600; color:var(--ink-soft); font-size:14px}
+.count-grid{display:flex; gap:10px; margin-top:12px}
+.unit{flex:1; text-align:center; background:var(--surface2);
+  border:1px solid var(--border); border-radius:16px; padding:14px 8px}
+.unit b{display:block; font-family:'Quicksand',sans-serif; font-weight:700; font-size:clamp(22px,5vw,34px);
+  color:var(--pink-deep); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.unit span{font-family:'Quicksand',sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+
+/* Duo banner */
+.banner{margin-top:56px; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+.banner img{width:min(220px,42vw); border-radius:16px; object-fit:cover;
+  box-shadow:0 14px 26px -14px rgba(214,76,134,.5)}
+.banner p{font-size:clamp(18px,2.3vw,23px); line-height:1.55; margin:0}
+
+/* ---------- Section headers ---------- */
+.sec-head{text-align:center; margin-bottom:36px}
+.sec-head .script{font-size:clamp(38px,7vw,64px)}
+.sec-head p{color:var(--ink-soft); font-size:18px; max-width:52ch; margin:8px auto 0; line-height:1.5}
+
+/* ---------- Poems grid ---------- */
+.grid{display:grid; gap:20px}
+.poems{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.poem{position:relative; background:var(--card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:26px 24px 24px; box-shadow:var(--shadow);
+  transition:transform .25s ease, box-shadow .25s ease; overflow:hidden}
+.poem::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+  background:linear-gradient(180deg,var(--pink),var(--honey))}
+.poem{transition:transform .35s cubic-bezier(.22,1.15,.34,1), box-shadow .25s ease}
+.poem:hover{transform:translateY(-8px) rotate(-.5deg) scale(1.02); box-shadow:var(--shadow-lg)}
+.poem h3{font-family:'Great Vibes',cursive; font-weight:400; color:var(--pink-deep);
+  font-size:30px; margin-bottom:10px; line-height:1}
+.poem .body{white-space:pre-line; font-size:19px; line-height:1.6; color:var(--ink)}
+.poem .tag{display:inline-block; margin-top:14px; font-family:'Quicksand',sans-serif; font-size:11px;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--honey); font-weight:700}
+
+/* ---------- Cute / interactive ---------- */
+.cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:26px; box-shadow:var(--shadow); text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px;
+  transition:transform .35s cubic-bezier(.22,1.15,.34,1), box-shadow .25s ease}
+.card:hover{transform:translateY(-6px) scale(1.02); box-shadow:var(--shadow-lg)}
+.envelope{transition:transform .3s cubic-bezier(.22,1.15,.34,1)}
+.envelope:hover{transform:translateY(-5px) scale(1.02)}
+.card h3{font-family:'Quicksand',sans-serif; font-weight:700; font-size:20px; color:var(--pink-deep)}
+.card p{margin:0; color:var(--ink-soft); font-size:17px; line-height:1.5}
+.bigline{font-size:clamp(20px,3vw,26px); line-height:1.5; color:var(--ink); min-height:3.2em;
+  display:flex; align-items:center; justify-content:center; text-align:center}
+.card img.spot{width:120px; filter:drop-shadow(0 12px 16px rgba(214,76,134,.3))}
+
+/* Open-when cards */
+.openwhen{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.envelope{cursor:pointer; background:var(--surface2);
+  border:1px solid var(--border); border-radius:18px; padding:22px; box-shadow:var(--shadow);
+  transition:transform .2s ease; text-align:left; min-height:120px}
+.envelope:hover{transform:translateY(-4px) scale(1.01)}
+.envelope .when{font-family:'Quicksand',sans-serif; font-weight:700; color:var(--pink-deep); font-size:16px; display:flex; gap:8px; align-items:center}
+.envelope .note{margin-top:10px; font-size:18px; line-height:1.5; color:var(--ink);
+  max-height:0; overflow:hidden; opacity:0; transition:all .35s ease}
+.envelope.open .note{max-height:260px; opacity:1; margin-top:12px}
+.envelope .hint{font-family:'Quicksand',sans-serif; font-size:12px; color:var(--ink-soft); margin-top:8px; opacity:.8}
+.envelope.open .hint{display:none}
+
+/* ---------- Spicy ---------- */
+.lock{max-width:440px; margin:0 auto; text-align:center; background:var(--card);
+  border:1px solid var(--border); border-radius:var(--radius); padding:34px 28px; box-shadow:var(--shadow-lg)}
+.lock h3{font-family:'Great Vibes',cursive; font-weight:400; color:var(--pink-deep); font-size:40px; margin-bottom:6px}
+.lock p{color:var(--ink-soft); font-size:17px; margin:0 0 18px}
+.lock input{width:100%; font-family:'Quicksand',sans-serif; font-size:16px; text-align:center;
+  padding:14px 16px; min-height:48px; border-radius:14px; border:1.5px solid var(--pink-soft);
+  background:#fff; color:var(--ink); letter-spacing:.05em}
+.lock input:focus{outline:none; border-color:var(--pink)}
+.lock .err{color:#D6336C; font-size:14px; min-height:20px; margin-top:8px; font-family:'Quicksand',sans-serif}
+#spicyContent{display:block}
+.spicy .poem::before{background:linear-gradient(180deg,#E8447E,#B4306A)}
+.spicy .poem h3{color:#C43A72}
+
+/* Footer */
+footer{text-align:center; padding:40px 0 60px; color:var(--ink-soft); font-size:16px}
+footer .script{font-size:30px; display:block; margin-bottom:6px}
+
+/* ---------- Spotlight glow (mouse-tracking) ---------- */
+.glow{position:relative; isolation:isolate}
+.glow::after{content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1;
+  pointer-events:none; opacity:0; transition:opacity .35s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),
+    rgba(255,255,255,.9), rgba(246,178,75,.28) 34%, rgba(242,111,158,.16) 55%, transparent 68%);}
+.glow:hover::after{opacity:1}
+.glow:hover{box-shadow:0 0 0 1.5px rgba(242,111,158,.35), var(--shadow-lg)}
+.spicy .glow::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),
+    rgba(255,255,255,.85), rgba(232,68,126,.30) 34%, rgba(180,48,106,.18) 55%, transparent 68%);}
+
+/* ---------- Bottom-right control stack (theme + music) ---------- */
+.controls{position:fixed; right:18px; bottom:18px; z-index:200; display:flex; flex-direction:column;
+  gap:12px; align-items:center}
+.ctrl-btn{width:52px; height:52px; border:none; border-radius:50%; cursor:pointer;
+  display:grid; place-items:center; box-shadow:var(--shadow-lg); transition:transform .2s ease}
+.ctrl-btn:hover{transform:translateY(-3px) scale(1.05)}
+.ctrl-btn:active{transform:scale(.95)}
+.ctrl-btn svg{width:24px; height:24px}
+.theme-btn{background:var(--surface2); color:var(--pink-deep); border:1px solid var(--border)}
+.theme-btn .ic-moon{display:none}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block}
+.music-btn{color:#fff; background:linear-gradient(135deg,var(--pink),var(--honey))}
+.music-btn svg{width:24px; height:24px}
+.music-btn .eq{display:none; gap:3px; height:20px; align-items:flex-end}
+.music-btn .eq i{width:4px; background:#fff; border-radius:2px; animation:eq .9s ease-in-out infinite}
+.music-btn .eq i:nth-child(1){height:8px; animation-delay:0s}
+.music-btn .eq i:nth-child(2){height:18px; animation-delay:.15s}
+.music-btn .eq i:nth-child(3){height:12px; animation-delay:.3s}
+.music-btn.on .eq{display:flex}
+.music-btn.on svg{display:none}
+@keyframes eq{0%,100%{transform:scaleY(.4)} 50%{transform:scaleY(1)}}
+.music-hint{position:fixed; right:82px; bottom:32px; z-index:200; background:#fff;
+  color:var(--pink-deep); font-family:'Quicksand',sans-serif; font-weight:600; font-size:13px;
+  padding:8px 14px; border-radius:999px; box-shadow:var(--shadow); border:1px solid var(--border);
+  opacity:0; transform:translateX(8px); transition:all .4s ease; pointer-events:none; white-space:nowrap}
+.music-hint.show{opacity:1; transform:translateX(0)}
+
+/* ---------- Truth or Dare wheel ---------- */
+.wheel-wrap{max-width:560px; margin:0 auto; text-align:center}
+.legend{display:flex; gap:18px; justify-content:center; margin-bottom:12px; font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px; color:var(--ink-soft)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.dot{width:13px; height:13px; border-radius:50%; display:inline-block}
+.dot.t{background:var(--pink)} .dot.d{background:var(--honey)}
+.wheel-stage{position:relative; width:min(320px,78vw); aspect-ratio:1; margin:6px auto 20px}
+.wheel{width:100%; height:100%; border-radius:50%; position:relative;
+  background:conic-gradient(
+    var(--pink) 0 45deg, var(--honey) 45deg 90deg,
+    var(--pink) 90deg 135deg, var(--honey) 135deg 180deg,
+    var(--pink) 180deg 225deg, var(--honey) 225deg 270deg,
+    var(--pink) 270deg 315deg, var(--honey) 315deg 360deg);
+  box-shadow:var(--shadow-lg), inset 0 0 0 8px rgba(255,255,255,.6);
+  transition:transform 4.3s cubic-bezier(.15,.62,.18,1)}
+.wheel-hub{position:absolute; top:50%; left:50%; width:74px; height:74px; transform:translate(-50%,-50%);
+  background:#fff; border-radius:50%; box-shadow:var(--shadow); display:grid; place-items:center; z-index:3;
+  font-family:'Great Vibes',cursive; color:var(--pink-deep); font-size:22px; line-height:1}
+.wheel-pointer{position:absolute; top:-4px; left:50%; transform:translateX(-50%); z-index:4;
+  width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent;
+  border-top:24px solid var(--pink-deep); filter:drop-shadow(0 3px 3px rgba(120,60,90,.35))}
+.wheel-result{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:22px 24px; box-shadow:var(--shadow); max-width:480px; margin:0 auto; min-height:84px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px}
+.wheel-result .kind{font-family:'Quicksand',sans-serif; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; font-size:13px}
+.wheel-result .kind.truth{color:var(--pink-deep)} .wheel-result .kind.dare{color:#C98217}
+.wheel-result .prompt{font-size:clamp(18px,2.6vw,23px); line-height:1.45; color:var(--ink)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr; text-align:center}
+  .hero .sub{margin-inline:auto}
+  .cta-row{justify-content:center}
+  .count-card{margin-inline:auto}
+  .hero-art{order:-1}
+  .banner{grid-template-columns:1fr; text-align:center; justify-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.05ms !important}
+  #hearts,.aurora,#lava{display:none}
+}
+</style>
+</head>
+<body>
+<div id="lava" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"></div>
+<div id="hearts" aria-hidden="true"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
+  <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/>
+  <feBlend in="SourceGraphic" in2="goo"/></filter>
+</defs></svg>
+<svg id="cursor" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F26F9E" d="M12 21s-7.5-4.6-10-9.2C.3 8.2 2 4.7 5.3 4.7c2 0 3.4 1.2 4.7 2.9 1.3-1.7 2.7-2.9 4.7-2.9 3.3 0 5 3.5 3.3 7.1C19.5 16.4 12 21 12 21z"/></svg>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">for you&nbsp;♡</div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" aria-selected="true" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="poems">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5"/></svg>Poems</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="cute">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.2 2 4.7 5.3 4.7c2 0 3.4 1.2 4.7 2.9 1.3-1.7 2.7-2.9 4.7-2.9 3.3 0 5 3.5 3.3 7.1C19.5 16.4 12 21 12 21z"/></svg>Cute stuff</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="spicy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg>Spicy</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="panel active" id="home" role="tabpanel">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">a little corner of the internet</span>
+        <h1 id="heroName">Hi, my love</h1>
+        <p class="sub">I built you a place you can open <b>any time you forget how loved you are.</b> Poems, silly things, and secrets — all of it is yours.</p>
+        <div class="cta-row">
+          <button class="btn" data-goto="poems"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.2 2 4.7 5.3 4.7c2 0 3.4 1.2 4.7 2.9 1.3-1.7 2.7-2.9 4.7-2.9 3.3 0 5 3.5 3.3 7.1C19.5 16.4 12 21 12 21z"/></svg>Read a poem</button>
+          <button class="btn honey" id="surpriseBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.9L20.5 9l-4.7 4 1.4 6.3L12 16.9 6.8 19.3 8.2 13 3.5 9l6.1-1.1z"/></svg>Surprise me</button>
+        </div>
+
+        <div class="count-card">
+          <div class="label" id="countLabel">Counting every second toward our forever ♡</div>
+          <div class="count-grid">
+            <div class="unit"><b id="cd-d">0</b><span>days</span></div>
+            <div class="unit"><b id="cd-h">0</b><span>hrs</span></div>
+            <div class="unit"><b id="cd-m">0</b><span>min</span></div>
+            <div class="unit"><b id="cd-s">0</b><span>sec</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="glowdisc"></div>
+        <img src="assets/hero.png" alt="A happy little cartoon pudding puppy with its arms up" />
+      </div>
+    </div>
+
+    <div class="banner">
+      <img src="assets/duo.png" alt="Two cute Sanrio characters looking at each other lovingly" />
+      <p class="serif">You and me — like these two little goofballs. I don't need a reason to adore you, but I have a thousand of them anyway. <b style="color:var(--pink-deep)">Pick a tab and let me spoil you.</b></p>
+    </div>
+  </section>
+
+  <!-- ===================== POEMS ===================== -->
+  <section class="panel" id="poems" role="tabpanel">
+    <div class="sec-head">
+      <span class="eyebrow">read one whenever you need it</span>
+      <div class="script">Poems for you</div>
+      <p>Some for the good days, some for the heavy ones. Every single word is true.</p>
+    </div>
+    <div class="grid poems" id="poemGrid"></div>
+  </section>
+
+  <!-- ===================== CUTE ===================== -->
+  <section class="panel" id="cute" role="tabpanel">
+    <div class="sec-head">
+      <span class="eyebrow">press the buttons, silly</span>
+      <div class="script">Cute stuff</div>
+      <p>For when you want a giggle, a compliment, or a reason to smile.</p>
+    </div>
+
+    <div class="grid cards">
+      <div class="card glow">
+        <img class="spot" src="assets/heart.png" alt="Cute character holding a heart" />
+        <h3>A reason I love you</h3>
+        <div class="bigline" id="reasonOut">Tap the button and I'll tell you one.</div>
+        <button class="btn" id="reasonBtn">Tell me one ♡</button>
+      </div>
+
+      <div class="card glow">
+        <img class="spot" src="assets/sitting.png" alt="Cute character sitting" />
+        <h3>Instant compliment</h3>
+        <div class="bigline" id="compOut">You're about to feel very adored.</div>
+        <button class="btn honey" id="compBtn">Compliment me</button>
+      </div>
+
+      <div class="card glow">
+        <img class="spot" src="assets/mascot.png" alt="Cute blushing character" />
+        <h3>Our love, in a number</h3>
+        <div class="bigline" id="loveOut">How much? Let's measure.</div>
+        <button class="btn" id="loveBtn">Measure it</button>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div class="script" style="font-size:clamp(30px,6vw,48px)">Open when…</div>
+      <p>Little sealed notes. Tap one only when the moment fits.</p>
+    </div>
+    <div class="grid openwhen" id="openWhenGrid"></div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <div class="script" style="font-size:clamp(30px,6vw,48px)">Truth or Dare</div>
+      <p>Spin it. No takebacks. 😏</p>
+    </div>
+    <div class="wheel-wrap">
+      <div class="legend">
+        <span><i class="dot t"></i> Truth</span>
+        <span><i class="dot d"></i> Dare</span>
+      </div>
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel"></div>
+        <div class="wheel-hub">spin</div>
+      </div>
+      <button class="btn" id="spinBtn" style="margin-bottom:18px">Spin the wheel ♡</button>
+      <div class="wheel-result" id="wheelResult">
+        <div class="kind">ready?</div>
+        <div class="prompt">Give it a spin and see what you get.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPICY ===================== -->
+  <section class="panel spicy" id="spicy" role="tabpanel">
+    <div class="sec-head">
+      <span class="eyebrow">for your eyes only</span>
+      <div class="script">After dark</div>
+      <p>A little warmer. A little closer. Just for you, whenever you want it. 😌</p>
+    </div>
+
+    <div id="spicyContent">
+      <div class="grid poems" id="spicyGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="music-hint" id="musicHint">tap to play a little tune ♪</div>
+<div class="controls">
+  <button class="ctrl-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Light / dark">
+    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <button class="ctrl-btn music-btn" id="musicBtn" aria-label="Play background music" aria-pressed="false" title="Play a little tune">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</div>
+
+<footer class="wrap">
+  <span class="script">Made with my whole heart, just for you.</span>
+  Every tab, every word, every heart floating by — that's how much.
+</footer>
+
+<script>
+/* ============================================================
+   ♡ CONFIG — change these to personalize
+   ============================================================ */
+const CONFIG = {
+  herName: "Hi, my love",            // shown big on the home page
+  countdownTo: "2029-07-31T00:00:00",// 3 years from now — reunion / anniversary / "forever"
+  countdownLabel: "Counting every second toward our forever ♡"
+};
+
+/* ---------- apply config ---------- */
+document.getElementById('heroName').textContent = CONFIG.herName;
+document.getElementById('countLabel').textContent = CONFIG.countdownLabel;
+
+/* ============================================================
+   POEMS — sweet
+   ============================================================ */
+const POEMS = [
+  {t:"Good Morning", tag:"for waking up", b:"Before the coffee, before the light,\nbefore the world asks you to be strong —\nknow this: you were the best thing\nabout my yesterday,\nand you'll be the best thing about today."},
+  {t:"On Hard Days", tag:"when it's heavy", b:"You don't have to hold it all.\nSet some of it down on me.\nI didn't fall for the easy version of you —\nI love the whole storm and\nthe quiet that comes after."},
+  {t:"Your Laugh", tag:"my favorite sound", b:"If I could bottle one thing forever\nit wouldn't be a sunset\nor a song or the sea —\nit would be the exact sound\nyou make right before you laugh."},
+  {t:"Small Things", tag:"the little stuff", b:"The way you say my name.\nThe way you steal the blanket.\nThe face you make when you're thinking.\nI fell for the big things loudly,\nbut I stay for these."},
+  {t:"Distance", tag:"across the miles", b:"Miles are just miles.\nThey can stretch the map\nbut not the wanting.\nEvery night the same moon leans down\nand carries my goodnight to you."},
+  {t:"You, Simply", tag:"no reason needed", b:"I don't love you because.\nBecause is for things that can end\nwhen the reason does.\nI just love you — full stop,\nno clause, no exit."},
+  {t:"Home", tag:"where that is", b:"People ask me where home is.\nI used to point at a place.\nNow I just think of you\nand realize home was never\na set of walls at all."},
+  {t:"When You Doubt Yourself", tag:"read this twice", b:"You are not too much.\nYou are not too little.\nYou are not behind.\nYou are exactly, wildly enough —\nand I have receipts."},
+  {t:"The Ordinary Miracle", tag:"a normal tuesday", b:"Nothing special happened today\nand it was perfect,\nbecause somewhere in it\nyou existed, and thought of me,\nand that is the whole miracle."},
+  {t:"Your Hands", tag:"soft things", b:"I think about your hands a lot —\nhow they hold a cup,\nhow they find mine in the dark\nwithout looking,\nlike they already knew the way."},
+  {t:"If You're Reading This Alone", tag:"a hug in words", b:"Wherever you are right now,\nput your hand over your heart.\nThat warmth? Pretend it's me.\nI'm always closer than you think —\njust one poem away."},
+  {t:"Promise", tag:"a vow, small", b:"I won't promise perfect.\nI'll promise present.\nI'll promise I choose you\non the bright days and the grey ones,\nand I'll keep choosing, out loud."},
+  {t:"The First Time I Knew", tag:"the moment", b:"It wasn't fireworks.\nIt was quieter than that —\nyou said something ordinary\nand my whole chest went\n\"oh. it's her. it's going to be her.\""},
+  {t:"Your Name", tag:"my favorite word", b:"Of every word I've ever learned,\nin every language, every song —\nyours is the one my heart\nlearned to say first,\nand refuses to unlearn."},
+  {t:"Rainy Day", tag:"cozy", b:"Let it pour.\nLet the whole sky come down.\nGive me you, a blanket,\nand the sound of rain,\nand I'll never ask the world for more."},
+  {t:"Goodnight", tag:"before sleep", b:"Close your eyes.\nYou did enough today —\nyou were enough today.\nDream something soft.\nI'll be loving you the entire time you sleep."}
+];
+
+/* ============================================================
+   SPICY — flirty & warm (tasteful)
+   ============================================================ */
+const SPICY = [
+  {t:"Closer", b:"Come here.\nNo — closer than that.\nClose enough that talking\nbecomes unnecessary\nand breathing becomes a conversation."},
+  {t:"Your Neck", b:"There's a spot,\njust below your ear,\nthat I think about far too often\nfor someone trying\nto get any work done today."},
+  {t:"Slow", b:"I'm in no hurry with you.\nI want the long version —\nevery shiver, every sigh,\nthe kind of slow\nthat makes the clock give up."},
+  {t:"Missing You", b:"It's late and I want you here,\nwearing that look you do,\nthe one that says\nwe both already know\nhow this night is going to end."},
+  {t:"That Dress", b:"You could wear anything —\nand still, that one\nundoes me at the doorway.\nThough, if I'm honest,\nmy favorite thing on you\nis the light off."},
+  {t:"Whisper", b:"Tell me the thing\nyou'd only ever say\nwith the lights low\nand your lips against my ear.\nGo on. I'll keep it."},
+  {t:"Hands", b:"Give me your hands.\nNow forget the day, the phone,\nthe list, the noise —\nfor the next hour\nyou belong to exactly one person,\nand he's paying very close attention."},
+  {t:"Stay", b:"Don't get dressed yet.\nStay tangled, stay warm,\nstay right where the world\ncan't reach us.\nFive more minutes. Then five more."}
+];
+
+/* ============================================================
+   REASONS / COMPLIMENTS / OPEN-WHEN
+   ============================================================ */
+const REASONS = [
+  "Because you notice the small things nobody else does.",
+  "Because your kindness is loud even when you're quiet.",
+  "Because you make ordinary days feel like something worth remembering.",
+  "Because you laugh with your whole self and it's my favorite sound.",
+  "Because you're brave in ways you don't even give yourself credit for.",
+  "Because being understood by you feels like being home.",
+  "Because you love people fiercely, and I get to be one of them.",
+  "Because you make me want to be softer and braver at the same time.",
+  "Because the world is simply better with you thinking in it.",
+  "Because you're the person I want to tell everything to, first.",
+  "Because even your grumpy face is unfairly adorable.",
+  "Because you feel like the answer to a question I'd been asking for years."
+];
+const COMPLIMENTS = [
+  "You have the kind of smile people remember for days.",
+  "You're staggeringly, distractingly beautiful — inside first.",
+  "Your mind is my favorite place to get lost.",
+  "You make hard things look graceful.",
+  "Talking to you is the best part of any day, guaranteed.",
+  "You're proof that soft and strong belong in the same person.",
+  "You light up rooms without ever trying to.",
+  "You are so easy to love it should honestly be studied.",
+  "Your heart is enormous and I'm lucky to live near it.",
+  "You're the good news I want to hear at the end of every day."
+];
+const OPEN_WHEN = [
+  {w:"you miss me", n:"Then close your eyes and remember: I'm missing you back, at the exact same time, probably harder. We're never really apart — just temporarily out of arm's reach. Soon. ♡"},
+  {w:"you can't sleep", n:"Breathe in for four, out for six. Imagine my arm around you and my voice saying it's okay, you can stop holding everything now. I've got the night shift. Rest, my love."},
+  {w:"you had a bad day", n:"You don't have to be okay right now. Come here in your mind, put your head on my chest, and let it be a bad day without it meaning anything about you. Tomorrow, we try again — together."},
+  {w:"you feel unpretty", n:"Impossible. Genuinely impossible. But since you asked: I fell for your face AND everything behind it. On your worst-feeling day you are still the most beautiful thing in every room. That's just physics now."},
+  {w:"you're proud of yourself", n:"GOOD. You should be. Tell me every detail, leave nothing out, and let me be embarrassingly proud of you in the group chat of my own heart. I always knew you could."},
+  {w:"you need to laugh", n:"Picture me trying to be smooth and immediately tripping over absolutely nothing. There. That's a free one. I'd fall over a hundred more times just to hear you laugh."}
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const el = (s)=>document.querySelector(s);
+function poemCard(p, spicy){
+  return `<article class="poem glow"><h3>${p.t}</h3><div class="body">${p.b}</div>${p.tag?`<span class="tag">${p.tag}</span>`:''}</article>`;
+}
+el('#poemGrid').innerHTML = POEMS.map(p=>poemCard(p)).join('');
+el('#spicyGrid').innerHTML = SPICY.map(p=>poemCard(p,true)).join('');
+el('#openWhenGrid').innerHTML = OPEN_WHEN.map(o=>
+  `<div class="envelope" tabindex="0" role="button" aria-expanded="false">
+     <div class="when">✉ Open when ${o.w}</div>
+     <div class="hint">tap to open</div>
+     <div class="note">${o.n}</div>
+   </div>`).join('');
+
+document.querySelectorAll('.envelope').forEach(env=>{
+  const toggle=()=>{ env.classList.toggle('open'); env.setAttribute('aria-expanded', env.classList.contains('open')); };
+  env.addEventListener('click', toggle);
+  env.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }});
+});
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function animateIn(panel){
+  if(!panel || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const items=panel.querySelectorAll('.sec-head,.hero-art,.count-card,.banner,.poem,.card,.envelope');
+  items.forEach((n,i)=>{ n.classList.remove('pop'); void n.offsetWidth;
+    n.style.animationDelay=Math.min(i*40,650)+'ms'; n.classList.add('pop'); });
+}
+function showTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id===name));
+  history.replaceState(null,'', '#'+name);
+  window.scrollTo({top:0, behavior:'smooth'});
+  animateIn(document.getElementById(name));
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>showTab(t.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click', ()=>showTab(b.dataset.goto)));
+if(location.hash){ const h=location.hash.slice(1); if(document.getElementById(h)) showTab(h); }
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+const target = new Date(CONFIG.countdownTo).getTime();
+function tick(){
+  const now=Date.now(); let d=Math.max(0, target-now);
+  const day=Math.floor(d/864e5); d-=day*864e5;
+  const hr=Math.floor(d/36e5); d-=hr*36e5;
+  const mn=Math.floor(d/6e4); d-=mn*6e4;
+  const sc=Math.floor(d/1e3);
+  el('#cd-d').textContent=day; el('#cd-h').textContent=String(hr).padStart(2,'0');
+  el('#cd-m').textContent=String(mn).padStart(2,'0'); el('#cd-s').textContent=String(sc).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+/* ============================================================
+   CUTE BUTTONS
+   ============================================================ */
+let rI=-1, cI=-1;
+function pickNext(arr, last){ if(arr.length<2) return 0; let i; do{ i=Math.floor(Math.random()*arr.length); }while(i===last); return i; }
+el('#reasonBtn').addEventListener('click', ()=>{ rI=pickNext(REASONS,rI); el('#reasonOut').textContent=REASONS[rI]; });
+el('#compBtn').addEventListener('click', ()=>{ cI=pickNext(COMPLIMENTS,cI); el('#compOut').textContent=COMPLIMENTS[cI]; });
+el('#loveBtn').addEventListener('click', ()=>{
+  const lines=["Infinity ♡ (I checked twice.)","More than yesterday, less than tomorrow.","10 out of 10 — every 10 a heart.","Roughly the number of stars, plus one for luck.","Too much to fit in this little box."];
+  el('#loveOut').textContent=lines[Math.floor(Math.random()*lines.length)];
+});
+el('#surpriseBtn').addEventListener('click', ()=>{
+  showTab('poems');
+  setTimeout(()=>{ const cards=document.querySelectorAll('#poemGrid .poem'); const pick=cards[Math.floor(Math.random()*cards.length)];
+    if(pick){ pick.scrollIntoView({behavior:'smooth', block:'center'}); pick.style.transform='translateY(-6px) scale(1.02)'; setTimeout(()=>pick.style.transform='',900);} },320);
+});
+
+/* ============================================================
+   FLOATING HEARTS FIELD (slow)
+   ============================================================ */
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const heartLayer = el('#hearts');
+const HEART_SVG = (c)=>`<svg width="26" height="26" viewBox="0 0 24 24"><path fill="${c}" d="M12 21s-7.5-4.6-10-9.2C.3 8.2 2 4.7 5.3 4.7c2 0 3.4 1.2 4.7 2.9 1.3-1.7 2.7-2.9 4.7-2.9 3.3 0 5 3.5 3.3 7.1C19.5 16.4 12 21 12 21z"/></svg>`;
+const HEART_COLORS = ['#F26F9E','#F6B24B','#FBA0C4','#F8C86A','#EF87AE'];
+function spawnHeart(){
+  if(reduce) return;
+  const h=document.createElement('div'); h.className='h';
+  const c=HEART_COLORS[Math.floor(Math.random()*HEART_COLORS.length)];
+  h.innerHTML=HEART_SVG(c);
+  const s=(0.5+Math.random()*1.4).toFixed(2);
+  const o=(0.35+Math.random()*0.5).toFixed(2);
+  const drift=((Math.random()*2-1)*70).toFixed(0)+'px';
+  const dur=(16+Math.random()*16).toFixed(1);            /* 16–32s = slow & dreamy */
+  h.style.left=Math.random()*100+'vw';
+  h.style.setProperty('--s',s); h.style.setProperty('--o',o);
+  h.style.setProperty('--drift',drift); h.style.animationDuration=dur+'s';
+  heartLayer.appendChild(h);
+  setTimeout(()=>h.remove(), dur*1000+400);
+}
+if(!reduce){ for(let i=0;i<20;i++) setTimeout(spawnHeart, i*380); setInterval(spawnHeart, 780); }
+
+/* ============================================================
+   CURSOR + TAP BURSTS
+   ============================================================ */
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine && !reduce){
+  document.body.classList.add('cursor-on');
+  const cur=el('#cursor'); cur.style.display='block';
+  addEventListener('pointermove', e=>{
+    cur.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;
+    const hot = e.target.closest('a,button,.envelope,.tab,.poem,input');
+    cur.querySelector('path').setAttribute('fill', hot?'#F6B24B':'#F26F9E');
+    cur.style.transform+= hot?' scale(1.35)':' scale(1)';
+  });
+}
+function burstAt(x,y,n=8){
+  if(reduce) return;
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div'); b.className='burst';
+    const c=HEART_COLORS[Math.floor(Math.random()*HEART_COLORS.length)];
+    b.innerHTML=HEART_SVG(c);
+    const ang=Math.random()*Math.PI*2, dist=30+Math.random()*60;
+    b.style.left=x+'px'; b.style.top=y+'px';
+    b.style.setProperty('--bx',(Math.cos(ang)*dist).toFixed(0)+'px');
+    b.style.setProperty('--by',(Math.sin(ang)*dist - 20).toFixed(0)+'px');
+    b.style.opacity=(0.6+Math.random()*0.4);
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),820);
+  }
+}
+addEventListener('pointerdown', e=>{ if(e.target.closest('input')) return; burstAt(e.clientX, e.clientY, 8); });
+
+/* ---------- sparkle trail (stars + tiny hearts) ---------- */
+const STAR_SVG=(c)=>`<svg width="15" height="15" viewBox="0 0 24 24"><path fill="${c}" d="M12 2l2.6 6.3L21 9l-4.9 4.2L17.6 20 12 16.3 6.4 20l1.5-6.8L3 9l6.4-.7z"/></svg>`;
+let lastTrail=0;
+function spawnTrail(x,y){
+  const t=document.createElement('div'); t.className='trail';
+  const c=HEART_COLORS[Math.floor(Math.random()*HEART_COLORS.length)];
+  t.innerHTML = Math.random()<0.5 ? STAR_SVG(c) : HEART_SVG(c).replace('width="26" height="26"','width="14" height="14"');
+  t.style.left=x+'px'; t.style.top=y+'px';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),920);
+}
+if(fine && !reduce){
+  addEventListener('pointermove', e=>{
+    const now=performance.now(); if(now-lastTrail<50) return; lastTrail=now;
+    spawnTrail(e.clientX + (Math.random()*10-5), e.clientY + (Math.random()*10-5));
+  });
+}
+
+/* ---------- bouncy entrance on first load ---------- */
+animateIn(document.querySelector('.panel.active'));
+
+/* ============================================================
+   SPOTLIGHT GLOW — cards light up & follow the cursor
+   ============================================================ */
+if(fine){
+  document.addEventListener('pointermove', e=>{
+    const c=e.target.closest('.glow'); if(!c) return;
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+    c.style.setProperty('--my', ((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  }, {passive:true});
+}
+
+/* ============================================================
+   TRUTH OR DARE WHEEL
+   ============================================================ */
+const TRUTHS=[
+  "What was the exact moment you knew you liked me?",
+  "What's a tiny thing I do that you secretly love?",
+  "Describe our perfect lazy morning together.",
+  "What's the first thing you'd do if I appeared at your door right now?",
+  "What's a memory of us you replay the most?",
+  "Where in the world do you most want to kiss me?",
+  "What's one thing you've never told me but want to?",
+  "What do you daydream about us doing someday?"
+];
+const DARES=[
+  "Send me a voice note saying the sweetest thing, right now.",
+  "Take a selfie making your cutest face and send it.",
+  "Text me your favourite thing about me — no editing.",
+  "Blow the screen a kiss. Yes, actually do it. 😘",
+  "Record yourself humming our song.",
+  "Write me a 10-second love note and screenshot it.",
+  "Pick our next date idea and tell me right now.",
+  "Do a little happy dance for 5 seconds. I'll know if you didn't."
+];
+const wheel=el('#wheel'); let wheelRot=0, spinning=false;
+el('#spinBtn').addEventListener('click', ()=>{
+  if(spinning) return; spinning=true;
+  const extra = 360*5 + Math.floor(Math.random()*360);
+  wheelRot += extra;
+  wheel.style.transform=`rotate(${wheelRot}deg)`;
+  const res=el('#wheelResult'); res.style.opacity='.4';
+  setTimeout(()=>{
+    const atPointer=(360-(wheelRot%360))%360;
+    const idx=Math.floor(atPointer/45);
+    const isTruth = idx%2===0;
+    const pool = isTruth?TRUTHS:DARES;
+    const pick = pool[Math.floor(Math.random()*pool.length)];
+    res.innerHTML=`<div class="kind ${isTruth?'truth':'dare'}">${isTruth?'Truth':'Dare'}</div><div class="prompt">${pick}</div>`;
+    res.style.opacity='1';
+    if(!reduce) burstAt(innerWidth/2, innerHeight/2, 10);
+    spinning=false;
+  }, 4400);
+});
+
+/* ============================================================
+   BACKGROUND MUSIC — a gentle self-made lofi loop (Web Audio)
+   ============================================================ */
+let actx, master, musicOn=false, musicTimer, beat=0, chordI=0;
+const CHORDS=[
+  [261.63,329.63,392.00], // C
+  [220.00,261.63,329.63], // Am
+  [174.61,220.00,261.63], // F
+  [196.00,246.94,293.66]  // G
+];
+function note(freq,dur,peak,type){
+  const t=actx.currentTime;
+  const o=actx.createOscillator(); o.type=type||'sine'; o.frequency.value=freq;
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(peak,t+0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.06);
+}
+function step(){
+  const ch=CHORDS[chordI];
+  note(ch[beat%ch.length]*(beat%8<4?1:2), 1.5, 0.10, 'triangle'); // soft bell arpeggio
+  if(beat%4===0) note(ch[0]/2, 3.4, 0.05, 'sine');                 // low pad root
+  beat++; if(beat%8===0) chordI=(chordI+1)%CHORDS.length;
+}
+const musicBtn=el('#musicBtn'), musicHint=el('#musicHint');
+function toggleMusic(){
+  if(!actx){ actx=new (window.AudioContext||window.webkitAudioContext)();
+    master=actx.createGain(); master.gain.value=0.0001; master.connect(actx.destination); }
+  if(actx.state==='suspended') actx.resume();
+  musicOn=!musicOn;
+  musicBtn.setAttribute('aria-pressed', musicOn);
+  if(musicOn){
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.linearRampToValueAtTime(0.6, actx.currentTime+0.8);
+    step(); musicTimer=setInterval(step, 530);
+    musicBtn.classList.add('on'); musicBtn.setAttribute('aria-label','Pause background music');
+  } else {
+    master.gain.linearRampToValueAtTime(0.0001, actx.currentTime+0.4);
+    clearInterval(musicTimer);
+    musicBtn.classList.remove('on'); musicBtn.setAttribute('aria-label','Play background music');
+  }
+}
+musicBtn.addEventListener('click', toggleMusic);
+/* peek the hint once, briefly */
+setTimeout(()=>musicHint.classList.add('show'), 1400);
+setTimeout(()=>musicHint.classList.remove('show'), 6000);
+musicBtn.addEventListener('click', ()=>musicHint.classList.remove('show'), {once:true});
+
+/* ============================================================
+   LIGHT / DARK THEME (remembers her choice)
+   ============================================================ */
+const root=document.documentElement, themeBtn=el('#themeBtn');
+function setTheme(t){
+  root.setAttribute('data-theme', t);
+  try{ localStorage.setItem('forher-theme', t); }catch(e){}
+  themeBtn.setAttribute('aria-label', t==='dark'?'Switch to light mode':'Switch to dark mode');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', t==='dark'?'#1B0F16':'#FFF6EC');
+}
+let savedTheme='light';
+try{ savedTheme = localStorage.getItem('forher-theme') || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'); }catch(e){}
+setTheme(savedTheme);
+themeBtn.addEventListener('click', ()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+/* ============================================================
+   LAVA-LAMP BLOBS (slow gooey background)
+   ============================================================ */
+const lava=el('#lava');
+function spawnBlob(){
+  if(reduce) return;
+  const b=document.createElement('div'); b.className='blob';
+  const size=(90+Math.random()*150).toFixed(0);
+  b.style.width=size+'px'; b.style.height=size+'px';
+  b.style.left=(Math.random()*100)+'vw';
+  b.style.background = Math.random()<0.5 ? 'var(--lavaA)' : 'var(--lavaB)';
+  const dur=(26+Math.random()*22);
+  b.style.animationDuration=dur.toFixed(1)+'s';
+  b.style.animationDelay='-'+(Math.random()*dur).toFixed(1)+'s';  /* pre-fill the screen */
+  lava.appendChild(b);
+  setTimeout(()=>b.remove(), dur*1000);
+}
+if(!reduce){ for(let i=0;i<7;i++) spawnBlob(); setInterval(spawnBlob, 5200); }
+</script>
+</body>
+</html>
